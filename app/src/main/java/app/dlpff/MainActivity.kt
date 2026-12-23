@@ -49,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         name = findViewById(R.id.name)
         info = findViewById(R.id.info)
         status = findViewById(R.id.status)
+        status.setTextIsSelectable(true)
         panel = findViewById(R.id.panel)
         actions = findViewById(R.id.actions)
         bar = findViewById(R.id.bar)
@@ -62,6 +63,15 @@ class MainActivity : AppCompatActivity() {
                 withContext(Dispatchers.IO) {
                     YoutubeDL.getInstance().init(application)
                     FFmpeg.getInstance().init(application)
+                }
+                // YouTube et TikTok changent souvent : on met yt-dlp à jour à chaque démarrage.
+                status.text = "Mise à jour de yt-dlp (quelques secondes)…"
+                try {
+                    withContext(Dispatchers.IO) {
+                        YoutubeDL.getInstance().updateYoutubeDL(application, YoutubeDL.UpdateChannel.STABLE)
+                    }
+                } catch (e: Exception) {
+                    // hors connexion : on garde la version intégrée
                 }
                 status.text = "Prêt."
             } catch (e: Exception) {
@@ -164,8 +174,12 @@ class MainActivity : AppCompatActivity() {
                 withContext(Dispatchers.IO) {
                     YoutubeDL.getInstance().execute(req, processId = pid, callback = { p, _, _ ->
                         runOnUiThread {
-                            bar.progress = p.toInt()
-                            status.text = "⏳ ${p.toInt()} %"
+                            if (p >= 0) {
+                                bar.progress = p.toInt()
+                                status.text = "⏳ ${p.toInt()} %"
+                            } else {
+                                status.text = "⏳ Préparation…"
+                            }
                         }
                     })
                 }
@@ -201,7 +215,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun clean(s: String) = s.replace(Regex("[\\\\/:*?\"<>|\\n\\r]"), "_").trim(' ', '.').take(80).ifEmpty { "media" }
 
-    private fun lastLine(e: Exception) = e.message?.trim()?.lines()?.lastOrNull { it.isNotBlank() } ?: e.toString()
+    private fun lastLine(e: Exception) = e.message?.lines()?.filter { it.isNotBlank() }?.takeLast(3)?.joinToString("\n")
+        ?: e.toString()
 
     private fun fmt(sec: Long): String {
         val h = sec / 3600
