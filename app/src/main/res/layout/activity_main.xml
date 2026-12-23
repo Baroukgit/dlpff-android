@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="dlpff" android:textSize="30sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Télécharger vos vidéos et audios" android:textColor="#777777"
+            android:layout_marginBottom="16dp" />
+
+        <EditText android:id="@+id/link" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Collez un lien ici" android:inputType="textUri" android:maxLines="3" />
+        <Button android:id="@+id/btnAnalyze" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Analyser" android:layout_marginTop="8dp" />
+
+        <TextView android:id="@+id/info" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:textSize="16sp" />
+
+        <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Que voulez-vous faire ?" android:textStyle="bold" android:layout_marginTop="12dp" />
+            <RadioGroup android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RadioButton android:id="@+id/rbVideo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Télécharger la vidéo complète" android:checked="true" />
+                <RadioButton android:id="@+id/rbAudio" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Télécharger l'audio complet" />
+                <RadioButton android:id="@+id/rbMute" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Vidéo complète sans audio" />
+            </RadioGroup>
+            <EditText android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Nom du fichier (facultatif)" android:inputType="text" android:maxLines="1" />
+            <Button android:id="@+id/btnGo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Lancer" android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <ProgressBar android:id="@+id/bar" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:max="100" />
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textSize="15sp" android:textStyle="bold" />
+        <Button android:id="@+id/btnStop" style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Annuler" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
